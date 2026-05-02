@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chandler Lee — Apps</title>
+    <meta name="description" content="사람들이 자기만의 행복을 찾도록 돕고 싶습니다. 그 안에서 마주치는 문제들을 제품으로 풀어갑니다." />
+    <meta property="og:title" content="Chandler Lee" />
+    <meta property="og:description" content="사람들이 자기만의 행복을 찾도록 돕고 싶습니다. 그 안에서 마주치는 문제들을 제품으로 풀어갑니다." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div class="hero__cover">
+          <img class="hero__cover-img" src="assets/cover.jpg" alt="" />
+          <div class="hero__profile">
+            <img src="assets/profile.jpg" alt="Chandler Lee" />
+          </div>
+        </div>
+        <div class="hero__text">
+          <h1 class="hero__name">Chandler Lee</h1>
+          <p class="hero__tagline">
+            사람들이 자기만의 행복을 찾도록 돕고 싶습니다.<br />
+            그 안에서 마주치는 문제들을 제품으로 풀어갑니다.
+          </p>
+        </div>
+      </header>
+
+      <section class="apps" aria-label="앱 목록">
+        <article class="app">
+          <img class="app__icon" src="assets/aimo.png" alt="aimo 아이콘" width="72" height="72" />
+          <div class="app__body">
+            <h2 class="app__name">aimo</h2>
+            <p class="app__desc">목표 설계, 달성 전문 AI 에이전트</p>
+            <p class="app__detail">결심은 쉽지만, 끝내는 건 매일의 일입니다. aimo는 목표와 할일을 설계하고 매일 먼저 찾아와 달성하도록 돕습니다.</p>
+            <div class="app__links">
+              <a class="btn" href="https://aimo.ongrit.space/" target="_blank" rel="noopener">웹사이트</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app">
+          <img class="app__icon" src="assets/runner-1.png" alt="Runner 1 아이콘" width="72" height="72" />
+          <div class="app__body">
+            <h2 class="app__name">Runner 1</h2>
+            <p class="app__desc">유산소 구간을 지켜주는 러닝 앱</p>
+            <p class="app__detail">유산소 구간을 몸으로 느끼게 해주는 앱이 없어 직접 만들었습니다. AI 음성과 햅틱이 달리는 내내 구간을 잡아줍니다.</p>
+            <div class="app__links">
+              <a class="btn" href="https://apps.apple.com/kr/app/runner-1-%EB%9F%AC%EB%84%88%EC%9B%90/id6754650422" target="_blank" rel="noopener">App Store</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app">
+          <img class="app__icon" src="assets/orbita.png" alt="Orbita 아이콘" width="72" height="72" />
+          <div class="app__body">
+            <h2 class="app__name">Orbita</h2>
+            <p class="app__desc">사람 중심 기록 앱</p>
+            <p class="app__detail">좋아하는 사람과의 시간을 그 사람 단위로 모아두고, 쌓고, 다시 꺼내볼 수 있도록 만들었습니다.</p>
+            <div class="app__links">
+              <a class="btn" href="https://apps.apple.com/kr/app/orbita-%EC%82%AC%EB%9E%8C-%EC%A4%91%EC%8B%AC-%EA%B8%B0%EB%A1%9D/id6757979129" target="_blank" rel="noopener">App Store</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <nav class="social" aria-label="소셜 링크">
+          <a href="https://www.linkedin.com/in/chan-young-lee/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://brunch.co.kr/@leecy6912" target="_blank" rel="noopener">Brunch</a>
+        </nav>
+        <p class="footer__copy">© <span id="year"></span> Chandler Lee</p>
+      </footer>
+    </main>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
