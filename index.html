@@ -5,15 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Chandler Lee — Apps</title>
     <meta name="description" content="사람들이 자기만의 행복을 찾도록 돕고 싶습니다. 그 안에서 마주치는 문제들을 제품으로 풀어갑니다." />
+    <link rel="canonical" href="https://bucketlee.github.io/" />
+    <link rel="alternate" hreflang="ko" href="https://bucketlee.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://bucketlee.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://bucketlee.github.io/" />
     <meta property="og:title" content="Chandler Lee" />
     <meta property="og:description" content="사람들이 자기만의 행복을 찾도록 돕고 싶습니다. 그 안에서 마주치는 문제들을 제품으로 풀어갑니다." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bucketlee.github.io/" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
     <link rel="apple-touch-icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="container">
+      <nav class="language-nav" aria-label="언어 선택">
+        <a class="language-nav__link is-active" href="/" aria-current="page">KO</a>
+        <a class="language-nav__link" href="/en/?lang=en">EN</a>
+      </nav>
+
       <header class="hero">
         <div class="hero__cover">
           <img class="hero__cover-img" src="assets/cover.jpg" alt="" />
@@ -78,6 +90,55 @@
     </main>
 
     <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const requestedLanguage = params.get("lang");
+
+        if (requestedLanguage === "en") {
+          try {
+            window.localStorage.setItem("preferredLanguage", "en");
+          } catch (error) {}
+
+          params.delete("lang");
+          const nextQuery = params.toString();
+          window.location.replace("/en/" + (nextQuery ? "?" + nextQuery : ""));
+          return;
+        }
+
+        if (requestedLanguage === "ko") {
+          try {
+            window.localStorage.setItem("preferredLanguage", "ko");
+          } catch (error) {}
+
+          if (window.history.replaceState) {
+            params.delete("lang");
+            const nextQuery = params.toString();
+            window.history.replaceState({}, "", window.location.pathname + (nextQuery ? "?" + nextQuery : ""));
+          }
+
+          return;
+        }
+
+        const botPattern = /bot|crawler|spider|crawling|facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|kakaotalk-scrap|google-inspectiontool/i;
+        if (botPattern.test(window.navigator.userAgent)) {
+          return;
+        }
+
+        let preferredLanguage = null;
+        try {
+          preferredLanguage = window.localStorage.getItem("preferredLanguage");
+        } catch (error) {}
+
+        const path = window.location.pathname;
+        const isRootPage = path === "/" || path === "/index.html";
+        const browserLanguage = (window.navigator.languages && window.navigator.languages[0]) || window.navigator.language || "";
+        const shouldUseEnglish = browserLanguage && !browserLanguage.toLowerCase().startsWith("ko");
+
+        if (isRootPage && (preferredLanguage === "en" || (!preferredLanguage && shouldUseEnglish))) {
+          window.location.replace("/en/" + window.location.search);
+        }
+      })();
+
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
   </body>

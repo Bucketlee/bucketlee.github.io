@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chandler Lee — Apps</title>
+    <meta name="description" content="I build products that help people find their own version of happiness, turning the problems I meet along the way into apps." />
+    <link rel="canonical" href="https://bucketlee.github.io/en/" />
+    <link rel="alternate" hreflang="ko" href="https://bucketlee.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://bucketlee.github.io/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://bucketlee.github.io/" />
+    <meta property="og:title" content="Chandler Lee" />
+    <meta property="og:description" content="I build products that help people find their own version of happiness, turning the problems I meet along the way into apps." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://bucketlee.github.io/en/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ko_KR" />
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <nav class="language-nav" aria-label="Language selection">
+        <a class="language-nav__link" href="/?lang=ko">KO</a>
+        <a class="language-nav__link is-active" href="/en/" aria-current="page">EN</a>
+      </nav>
+
+      <header class="hero">
+        <div class="hero__cover">
+          <img class="hero__cover-img" src="../assets/cover.jpg" alt="" />
+          <div class="hero__profile">
+            <img src="../assets/profile.jpg" alt="Chandler Lee" />
+          </div>
+        </div>
+        <div class="hero__text">
+          <h1 class="hero__name">Chandler Lee</h1>
+          <p class="hero__tagline">
+            I want to help people find their own version of happiness.<br />
+            I turn the problems I meet along the way into products.
+          </p>
+        </div>
+      </header>
+
+      <section class="apps" aria-label="App list">
+        <article class="app">
+          <img class="app__icon" src="../assets/aimo.png" alt="aimo icon" width="72" height="72" />
+          <div class="app__body">
+            <h2 class="app__name">aimo</h2>
+            <p class="app__desc">An AI agent for designing and achieving goals</p>
+            <p class="app__detail">Deciding is easy. Following through is the daily work. aimo helps you shape your goals and tasks, then checks in first so you can keep moving.</p>
+            <div class="app__links">
+              <a class="btn" href="https://aimo.ongrit.space/" target="_blank" rel="noopener">Website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app">
+          <img class="app__icon" src="../assets/runner-1.png" alt="Runner 1 icon" width="72" height="72" />
+          <div class="app__body">
+            <h2 class="app__name">Runner 1</h2>
+            <p class="app__desc">A running app that keeps you in your aerobic zone</p>
+            <p class="app__detail">I built Runner 1 because I wanted an app that made the aerobic zone easy to feel while running. AI voice guidance and haptics help you stay in range from start to finish.</p>
+            <div class="app__links">
+              <a class="btn" href="https://apps.apple.com/kr/app/runner-1-%EB%9F%AC%EB%84%88%EC%9B%90/id6754650422" target="_blank" rel="noopener">App Store</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="app">
+          <img class="app__icon" src="../assets/orbita.png" alt="Orbita icon" width="72" height="72" />
+          <div class="app__body">
+            <h2 class="app__name">Orbita</h2>
+            <p class="app__desc">A people-centered journaling app</p>
+            <p class="app__detail">Orbita helps you collect moments with the people you care about, keep those memories organized by person, and return to them when you want to remember.</p>
+            <div class="app__links">
+              <a class="btn" href="https://apps.apple.com/kr/app/orbita-%EC%82%AC%EB%9E%8C-%EC%A4%91%EC%8B%AC-%EA%B8%B0%EB%A1%9D/id6757979129" target="_blank" rel="noopener">App Store</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <nav class="social" aria-label="Social links">
+          <a href="https://www.linkedin.com/in/chan-young-lee/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://brunch.co.kr/@leecy6912" target="_blank" rel="noopener">Brunch</a>
+        </nav>
+        <p class="footer__copy">© <span id="year"></span> Chandler Lee</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const requestedLanguage = params.get("lang");
+
+        if (requestedLanguage === "en") {
+          try {
+            window.localStorage.setItem("preferredLanguage", "en");
+          } catch (error) {}
+
+          if (window.history.replaceState) {
+            params.delete("lang");
+            const nextQuery = params.toString();
+            window.history.replaceState({}, "", window.location.pathname + (nextQuery ? "?" + nextQuery : ""));
+          }
+        }
+      })();
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
